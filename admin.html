@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard</title>
+
+  <!-- Fonts (Unique) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Background -->
+  <div class="bg">
+    <div class="bg-grid"></div>
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+  </div>
+
+  <!-- Mobile overlay -->
+  <div id="overlay" class="overlay hidden"></div>
+
+  <!-- Sidebar -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sideTop">
+      <div class="logo">
+        <span class="logoIcon">⚡</span>
+        <div class="logoText">
+          <h2>ADMIN PANEL</h2>
+          <p>Cyber Brutal UI</p>
+        </div>
+      </div>
+
+      <button id="closeSidebar" class="iconBtn mobileOnly" title="Close">
+        ✕
+      </button>
+    </div>
+
+    <nav class="nav">
+      <button class="navItem active" data-page="overview">
+        <span>📊</span> Overview
+      </button>
+      <button class="navItem" data-page="analytics">
+        <span>📈</span> Analytics
+      </button>
+      <button class="navItem" data-page="users">
+        <span>👥</span> Users
+      </button>
+      <button class="navItem" data-page="orders">
+        <span>🧾</span> Orders
+      </button>
+      <button class="navItem" data-page="products">
+        <span>🧺</span> Products
+      </button>
+      <button class="navItem" data-page="settings">
+        <span>⚙️</span> Settings
+      </button>
+    </nav>
+
+    <div class="sideBottom">
+      <div class="profileMini">
+        <div class="avatar">TK</div>
+        <div>
+          <h4>Tarun Kori</h4>
+          <p>Admin • CS Student</p>
+        </div>
+      </div>
+
+      <button id="logoutBtn" class="btn danger full">
+        Logout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="leftTop">
+        <button id="openSidebar" class="iconBtn mobileOnly" title="Menu">
+          ☰
+        </button>
+
+        <div class="titleBox">
+          <h1 id="pageTitle">Overview</h1>
+          <p id="pageSub">Track performance, sales and users in real-time.</p>
+        </div>
+      </div>
+
+      <div class="rightTop">
+        <div class="searchBox">
+          <span class="searchIcon">🔎</span>
+          <input id="globalSearch" type="text" placeholder="Search users, orders, products..." />
+        </div>
+
+        <button id="notifyBtn" class="iconBtn" title="Notifications">
+          🔔
+        </button>
+
+        <button id="themeBtn" class="btn ghost">
+          <span id="themeIcon">🌙</span>
+          <span id="themeText">Dark</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <section class="content">
+
+      <!-- Quick strip -->
+      <section class="card">
+        <div class="strip">
+          <div>
+            <h3 class="stripTitle">System Status</h3>
+            <p class="muted stripSub">Live demo dashboard • LocalStorage enabled</p>
+          </div>
+
+          <div class="stripRight">
+            <span class="pill good">● LIVE</span>
+            <span class="pill">Build: v1.0</span>
+            <span class="pill">Region: IN</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- OVERVIEW -->
+      <section class="page activePage" id="page-overview">
+        <div class="grid4">
+          <div class="card stat">
+            <div class="statTop">
+              <p class="muted">Revenue</p>
+              <span class="pill good">+12.4%</span>
+            </div>
+            <h2 id="statRevenue">₹ 2,84,500</h2>
+            <p class="muted small">Last 30 days</p>
+          </div>
+
+          <div class="card stat">
+            <div class="statTop">
+              <p class="muted">Orders</p>
+              <span class="pill good">+8.1%</span>
+            </div>
+            <h2 id="statOrders">1,482</h2>
+            <p class="muted small">Last 30 days</p>
+          </div>
+
+          <div class="card stat">
+            <div class="statTop">
+              <p class="muted">New Users</p>
+              <span class="pill good">+19.7%</span>
+            </div>
+            <h2 id="statUsers">892</h2>
+            <p class="muted small">Last 30 days</p>
+          </div>
+
+          <div class="card stat">
+            <div class="statTop">
+              <p class="muted">Refunds</p>
+              <span class="pill bad">-2.3%</span>
+            </div>
+            <h2 id="statRefunds">₹ 12,400</h2>
+            <p class="muted small">Last 30 days</p>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="card">
+            <div class="cardHead">
+              <div>
+                <h3>Revenue Trend</h3>
+                <p class="muted">Daily revenue performance</p>
+              </div>
+
+              <div class="headActions">
+                <button class="chip activeChip" data-range="7">7D</button>
+                <button class="chip" data-range="30">30D</button>
+                <button class="chip" data-range="90">90D</button>
+              </div>
+            </div>
+
+            <div class="chartWrap">
+              <canvas id="revenueChart"></canvas>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="cardHead">
+              <div>
+                <h3>Traffic Sources</h3>
+                <p class="muted">Where users come from</p>
+              </div>
+            </div>
+
+            <div class="donutWrap">
+              <canvas id="trafficChart"></canvas>
+            </div>
+
+            <div class="legend">
+              <div class="legItem"><span class="dot d1"></span> Direct</div>
+              <div class="legItem"><span class="dot d2"></span> Search</div>
+              <div class="legItem"><span class="dot d3"></span> Social</div>
+              <div class="legItem"><span class="dot d4"></span> Referral</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="card">
+            <div class="cardHead">
+              <div>
+                <h3>Recent Orders</h3>
+                <p class="muted">Latest customer purchases</p>
+              </div>
+
+              <button id="exportOrders" class="btn outline">Export CSV</button>
+            </div>
+
+            <div class="tableWrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Order</th>
+                    <th>Customer</th>
+                    <th>Status</th>
+                    <th>Amount</th>
+                    <th>Date</th>
+                  </tr>
+                </thead>
+                <tbody id="ordersBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="cardHead">
+              <div>
+                <h3>Top Products</h3>
+                <p class="muted">Most sold items</p>
+              </div>
+
+              <button id="shuffleProducts" class="btn ghost">Shuffle</button>
+            </div>
+
+            <div id="productsList" class="list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ANALYTICS -->
+      <section class="page" id="page-analytics">
+        <div class="grid2">
+          <div class="card">
+            <div class="cardHead">
+              <div>
+                <h3>Weekly Users</h3>
+                <p class="muted">New signups per day</p>
+              </div>
+            </div>
+            <div class="chartWrap">
+              <canvas id="usersChart"></canvas>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="cardHead">
+              <div>
+                <h3>Conversion</h3>
+                <p class="muted">Visitors → Buyers</p>
+              </div>
+            </div>
+
+            <div class="kpiGrid">
+              <div class="kpi">
+                <p class="muted">Visitors</p>
+                <h2 id="kpiVisitors">72,480</h2>
+                <span class="pill good">+6.2%</span>
+              </div>
+              <div class="kpi">
+                <p class="muted">Add to Cart</p>
+                <h2 id="kpiCart">9,281</h2>
+                <span class="pill good">+4.9%</span>
+              </div>
+              <div class="kpi">
+                <p class="muted">Checkout</p>
+                <h2 id="kpiCheckout">3,105</h2>
+                <span class="pill good">+3.1%</span>
+              </div>
+              <div class="kpi">
+                <p class="muted">Buyers</p>
+                <h2 id="kpiBuyers">1,482</h2>
+                <span class="pill good">+8.1%</span>
+              </div>
+            </div>
+
+            <div class="miniNote">
+              <span>💡</span>
+              <p>Tip: Improve conversion by optimizing checkout UX & product images.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="card">
+            <div class="cardHead">
+              <div>
+                <h3>Revenue by Category</h3>
+                <p class="muted">Performance of product categories</p>
+              </div>
+            </div>
+            <div class="chartWrap">
+              <canvas id="categoryChart"></canvas>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="cardHead">
+              <div>
+                <h3>Heatmap (Mock)</h3>
+                <p class="muted">Activity by day and hour</p>
+              </div>
+            </div>
+
+            <div id="heatmap" class="heatmap"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- USERS -->
+      <section class="page" id="page-users">
+        <div class="card">
+          <div class="cardHead">
+            <div>
+              <h3>Users</h3>
+              <p class="muted">Search, filter and manage users</p>
+            </div>
+
+            <div class="headActions">
+              <select id="userFilter" class="select">
+                <option value="all">All</option>
+                <option value="active">Active</option>
+                <option value="blocked">Blocked</option>
+              </select>
+
+              <button id="addUserBtn" class="btn primary">+ Add User</button>
+            </div>
+          </div>
+
+          <div class="tableWrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>User</th>
+                  <th>Email</th>
+                  <th>Status</th>
+                  <th>Plan</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="usersBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ORDERS -->
+      <section class="page" id="page-orders">
+        <div class="card">
+          <div class="cardHead">
+            <div>
+              <h3>Orders</h3>
+              <p class="muted">Track, search and export orders</p>
+            </div>
+
+            <div class="headActions">
+              <select id="orderFilter" class="select">
+                <option value="all">All</option>
+                <option value="paid">Paid</option>
+                <option value="pending">Pending</option>
+                <option value="failed">Failed</option>
+              </select>
+
+              <button id="exportOrders2" class="btn outline">Export CSV</button>
+            </div>
+          </div>
+
+          <div class="tableWrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Order</th>
+                  <th>Customer</th>
+                  <th>Status</th>
+                  <th>Amount</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody id="ordersBody2"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRODUCTS -->
+      <section class="page" id="page-products">
+        <div class="card">
+          <div class="cardHead">
+            <div>
+              <h3>Products</h3>
+              <p class="muted">Inventory, price and performance</p>
+            </div>
+
+            <div class="headActions">
+              <button id="addProductBtn" class="btn primary">+ Add Product</button>
+              <button id="shuffleProducts2" class="btn ghost">Shuffle</button>
+            </div>
+          </div>
+
+          <div id="productsGrid" class="productsGrid"></div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="page" id="page-settings">
+        <div class="grid2">
+          <div class="card">
+            <div class="cardHead">
+              <div>
+                <h3>Settings</h3>
+                <p class="muted">Manage dashboard preferences</p>
+              </div>
+            </div>
+
+            <div class="form">
+              <div class="field">
+                <label>Admin Name</label>
+                <input id="adminName" type="text" placeholder="Your name"/>
+              </div>
+
+              <div class="field">
+                <label>Company</label>
+                <input id="adminCompany" type="text" placeholder="Your company"/>
+              </div>
+
+              <div class="field">
+                <label>Default Page</label>
+                <select id="defaultPage" class="select fullSelect">
+                  <option value="overview">Overview</option>
+                  <option value="analytics">Analytics</option>
+                  <option value="users">Users</option>
+                  <option value="orders">Orders</option>
+                  <option value="products">Products</option>
+                </select>
+              </div>
+
+              <button id="saveSettings" class="btn primary full">Save Settings</button>
+              <p id="saveMsg" class="muted small"></p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="cardHead">
+              <div>
+                <h3>System</h3>
+                <p class="muted">Quick actions</p>
+              </div>
+            </div>
+
+            <div class="systemActions">
+              <button id="clearData" class="btn danger full">Clear Local Data</button>
+              <button id="resetDemo" class="btn outline full">Reset Demo Data</button>
+            </div>
+
+            <div class="miniNote">
+              <span>⚠️</span>
+              <p>This is a frontend demo dashboard. No real backend is connected.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </section>
+  </main>
+
+  <!-- MODAL -->
+  <div id="modal" class="modal hidden">
+    <div class="modalCard">
+      <div class="modalHead">
+        <h3 id="modalTitle">Add User</h3>
+        <button id="closeModal" class="iconBtn">✕</button>
+      </div>
+
+      <div class="modalBody">
+        <div class="field">
+          <label>Name</label>
+          <input id="mName" type="text" placeholder="Ex: Rahul Sharma" />
+        </div>
+
+        <div class="field">
+          <label>Email</label>
+          <input id="mEmail" type="email" placeholder="Ex: rahul@gmail.com" />
+        </div>
+
+        <div class="field">
+          <label>Status</label>
+          <select id="mStatus" class="select fullSelect">
+            <option value="active">Active</option>
+            <option value="blocked">Blocked</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Plan</label>
+          <select id="mPlan" class="select fullSelect">
+            <option value="Free">Free</option>
+            <option value="Pro">Pro</option>
+            <option value="Business">Business</option>
+          </select>
+        </div>
+
+        <button id="saveModal" class="btn primary full">Save</button>
+        <p id="modalMsg" class="muted small"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
